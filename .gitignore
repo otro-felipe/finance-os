@@ -1,0 +1,23 @@
+node_modules/
+.next/
+dist/
+coverage/
+tmp/
+
+.env
+.env.local
+.env.*.local
+
+.idea/
+.DS_Store
+
+*.log
+tsconfig.tsbuildinfo
+
+prisma/dev.db
+
+# Personal agent memory / local skill state
+skills/load-movements/MEMORY.md
+
+# Local caches
+.cache/

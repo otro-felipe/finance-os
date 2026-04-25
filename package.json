@@ -1,0 +1,51 @@
+{
+  "name": "finance",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run lint && npm run typecheck",
+    "db:import": "node scripts/db/import-movements.mjs",
+    "db:list:categories": "node scripts/db/list-categories.mjs",
+    "db:list:movements": "node scripts/db/list-movements.mjs",
+    "db:edit:movement": "node scripts/db/edit-movement.mjs",
+    "db:delete:movement": "node scripts/db/delete-movement.mjs",
+    "db:upsert:categories": "node scripts/db/upsert-categories.mjs",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:seed": "prisma db seed",
+    "prisma:studio": "prisma studio"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.mjs"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.0.0",
+    "@mui/material": "^9.0.0",
+    "@mui/material-nextjs": "^9.0.0",
+    "@mui/x-charts": "^9.0.2",
+    "@mui/x-data-grid": "^9.0.2",
+    "@prisma/client": "^6.7.0",
+    "next": "^15.3.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.3",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.5",
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^16.2.4",
+    "prisma": "^6.7.0",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id            String        @id @default(cuid())
+  name          String
+  kind          CategoryKind
+  budget        Decimal?      @db.Decimal(12, 2)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  subcategories Subcategory[]
+
+  @@unique([name, kind])
+}
+
+model Subcategory {
+  id          String     @id @default(cuid())
+  name        String
+  budget      Decimal?   @db.Decimal(12, 2)
+  categoryId  String
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  category    Category   @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  movements   Movement[]
+
+  @@unique([categoryId, name])
+  @@index([categoryId])
+}
+
+model Movement {
+  id            String      @id @default(cuid())
+  date          DateTime
+  accountingDate DateTime
+  amount        Decimal     @db.Decimal(12, 2)
+  business      String
+  reason        String
+  source        MovementSource
+  rawDescription String?
+  reviewed      Boolean     @default(false)
+  subcategoryId String
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  subcategory   Subcategory @relation(fields: [subcategoryId], references: [id], onDelete: Restrict)
+
+  @@index([date])
+  @@index([accountingDate])
+  @@index([subcategoryId, date])
+  @@index([subcategoryId, accountingDate])
+}
+
+enum CategoryKind {
+  INCOME
+  EXPENSE
+  UNCHARGEABLE
+}
+
+enum MovementSource {
+  BANK
+  CREDIT_CARD
+  MANUAL
+}
